@@ -10,11 +10,10 @@ const StyledInput = styled.input`
   outline: none;
 
   &:focus {
-    border-color: orange;
+    border-color: black;
   }
 `;
 
-// type을 props로 받아야 비밀번호 칸을 type="password"로 쓸 수 있음
 const Input = ({ type = "text", value, onChange, placeholder }) => {
   return (
     <StyledInput

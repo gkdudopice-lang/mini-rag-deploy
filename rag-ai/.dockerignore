@@ -1,7 +1,14 @@
 .env
 .venv
-__pycache__
+**pycache**
 .idea
 .pytest_cache
 labs
 .git
+
+# 추가 항목
+
+venv/
+_.py[cod]
+.env._
+.DS_Store

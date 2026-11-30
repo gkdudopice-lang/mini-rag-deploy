@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     service_token: str
 
     rag_engine: str = "stub"
-    max_rewrites: int = 1  # 검색 실패 시 질문 재작성 최대 횟수
+    max_rewrites : int = 1 # 검색 실패 시 질문 재작성 최대 횟수
 
     # 청크 분할
     chunk_size: int = 500
@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     # 근거로 인정하는 최소 점수
     stub_min_score: float = 0.3  # 2-gram 겹침 비율 (0~1)
     min_score: float = 0.78  # Atlas 코사인 점수 (0~1 로 변환된 값)
+
 
     # OpenAI (atlas 엔진에서만 사용)
     openai_api_key: str = ""
@@ -27,5 +28,5 @@ class Settings(BaseSettings):
     # MongoDB Atlas (atlas 엔진에서만 사용)
     mongodb_uri: str = ""
     mongodb_db: str = "rag"
-    mongodb_collection: str = "board_chunks"
-    atlas_index_name: str = "board_vector_index"
+    mongodb_collection: str = "concert_chunks"
+    atlas_index_name: str = "concert_vector_index"

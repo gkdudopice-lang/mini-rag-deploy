@@ -1,6 +1,10 @@
+
 .env
-build
-.gradle
-.idea
+.env.*
+build/
+.gradle/
+.idea/
 *.iml
-.git
+.git/
+*.log
+.DS_Store

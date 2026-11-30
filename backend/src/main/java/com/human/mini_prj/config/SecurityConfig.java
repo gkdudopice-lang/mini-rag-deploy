@@ -3,7 +3,6 @@ package com.human.mini_prj.config;
 import com.human.mini_prj.security.JwtFilter;
 import com.human.mini_prj.security.TokenProvider;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -33,6 +32,7 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
+                // ⭐ 삭제: 첫 번째 authorizeHttpRequests(.anyRequest().permitAll()) 블록 전체
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -40,23 +40,27 @@ public class SecurityConfig {
                         .authenticationEntryPoint((req, res, ex) -> res.sendError(401, "인증 필요"))
                         .accessDeniedHandler((req, res, ex) -> res.sendError(403, "권한 없음")))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()   // CORS preflight
-                        .requestMatchers("/error").permitAll()                   // sendError 포워드
-                        .requestMatchers("/auth/**").permitAll()                 // 가입·로그인·중복확인
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/error").permitAll()
+                        .requestMatchers("/auth/logout").authenticated()    // * 먼저
+                        .requestMatchers("/auth/mypage").authenticated()
+                        .requestMatchers("/auth/**").permitAll()            // reissue 포함
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                        .requestMatchers("/ws/**", "/chat/**").permitAll()     // 채팅은 JWT 제외
-                        .requestMatchers(HttpMethod.GET, "/board/**", "/comment/**").permitAll() // 목록·상세 조회
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .anyRequest().authenticated())                           // 글쓰기·수정·삭제·회원 API
+                        .requestMatchers(HttpMethod.GET, "/board/**", "/comment/**").permitAll()
+                        .requestMatchers("/admin/**").hasRole("ADMIN") // * 추가
+                        // ⭐ 추가: 콘서트 조회 허용 (홈 화면, 목록, 상세)
+                        .requestMatchers(HttpMethod.GET, "/concerts", "/concerts/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/seats/*/remaining").permitAll()
+                        .anyRequest().authenticated())
+
                 .addFilterBefore(new JwtFilter(tokenProvider), UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
 
     @Bean
-    public CorsConfigurationSource corsConfigurationSource(
-            @Value("${app.allowed-origins}") List<String> allowedOrigins) {
+    public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration c = new CorsConfiguration();
-        c.setAllowedOriginPatterns(allowedOrigins);   // 고정값 대신 설정값 (APP_ALLOWED_ORIGINS)
+        c.setAllowedOriginPatterns(List.of("http://localhost:3000", "http://localhost:5173"));
         c.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         c.setAllowedHeaders(List.of("*"));
         c.setAllowCredentials(true);

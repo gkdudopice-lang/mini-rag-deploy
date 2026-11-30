@@ -1,219 +1,257 @@
-import { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
+import CustomCalendar from "../Components/common/CustomCalendar";
+import { Link } from "react-router-dom";
 import AxiosApi from "../api/AxiosApi";
-import MENUS from "../components/layout/menu";
 
-const Container = styled.div`
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 32px 20px;
+const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  padding: 30px 40px;
+  gap: 20px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
 `;
 
-const Hello = styled.div`
-  h1 {
-    margin: 0 0 6px;
-    font-size: 26px;
-  }
-  p {
-    margin: 0;
-    color: #6b7280;
-  }
+const ProductSection = styled.div`
+  position: relative;
+  width: 100%;
+  margin-top: 35px;
 `;
 
-// 메인 화면에서 바로 AI 에게 질문 → /ai?q=질문 으로 이동
-const AskBox = styled.form`
+const ViewAllLink = styled(Link)`
+  position: absolute;
+  top: -45px; /* 상품 카드들보다 위쪽 여백에 맞게 조절 */
+  right: 0px; /* 오른쪽 끝에 딱 맞춤 */
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569; /* 진한 회색 */
+  text-decoration: none;
   display: flex;
-  gap: 8px;
-  padding: 16px;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  border-radius: 16px;
-
-  input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px 14px;
-    font-size: 15px;
-    border: none;
-    border-radius: 10px;
-    outline: none;
-  }
-  button {
-    padding: 0 18px;
-    font-weight: 700;
-    color: #4f46e5;
-    background: white;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-`;
-
-const SectionTitle = styled.h2`
-  margin: 0 0 12px;
-  font-size: 16px;
-  color: #374151;
-`;
-
-// 화면 너비에 맞춰 1~3열로 자동 배치
-const Cards = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 14px;
-`;
-
-const Card = styled.button`
-  text-align: left;
-  padding: 20px;
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-top: 4px solid ${(p) => p.$color};
-  border-radius: 14px;
-  cursor: pointer;
-  transition:
-    transform 0.1s,
-    box-shadow 0.1s;
+  align-items: center;
+  gap: 4px;
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-  }
-  .icon {
-    font-size: 28px;
-  }
-  h3 {
-    margin: 8px 0 6px;
-    font-size: 18px;
-    color: #111827;
-  }
-  p {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.5;
-    color: #6b7280;
+    color: #1e293b; /* 마우스 올렸을 때 조금 더 진한 색 */
+    text-decoration: underline;
   }
 `;
 
-const Recent = styled.ul`
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  overflow: hidden;
+const TopSection = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  & > * {
+    min-width: 0;
+  }
+`;
 
-  li {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 16px;
-    font-size: 14px;
-    border-bottom: 1px solid #f3f4f6;
-    cursor: pointer;
+const ProductCard = styled.div`
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  height: 180px; /* 이미지 공간을 고려해 높이 살짝 조정 */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: translateY(-4px);
   }
-  li:last-child {
-    border-bottom: none;
-  }
-  li:hover {
-    background: #f9fafb;
-  }
-  .title {
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #333;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .meta {
-    flex-shrink: 0;
-    color: #9ca3af;
+
+  p {
+    margin: 0;
     font-size: 12px;
+    color: #777;
   }
 `;
 
-const Empty = styled.p`
-  margin: 0;
-  padding: 16px;
-  color: #9ca3af;
-  font-size: 14px;
-  background: white;
-  border-radius: 14px;
+const BottomSection = styled.div`
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+`;
+
+const FilterBox = styled.div`
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  h4 {
+    margin: 0 0 5px 0;
+    font-size: 15px;
+    color: #333;
+  }
+`;
+
+const KeywordButton = styled.button`
+  padding: 10px;
+  border: 1px solid #ddd;
+  background-color: ${({ $active }) => ($active ? "#333" : "#fff")};
+  color: ${({ $active }) => ($active ? "#fff" : "#333")};
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+
+  &:hover {
+    background-color: #eee;
+  }
 `;
 
 const Home = () => {
-  const nav = useNavigate();
-  const [question, setQuestion] = useState("");
-  const [recent, setRecent] = useState([]);
-  const email = localStorage.getItem("email");
+  const navigate = useNavigate();
 
-  // 최근 게시글 5개
+  const [concertList, setConcertList] = useState([]); // 백엔드에서 받아온 전체 콘서트 목록
+  const [filteredProducts, setFilteredProducts] = useState([]); // 화면에 보여줄 상단 카드 4개
+  const [selectedDate, setSelectedDate] = useState(""); // 캘린더에서 선택한 날짜
+  const [selectedFilter, setSelectedFilter] = useState("인기 추천"); // 선택된 필터 키워드
+  const [shuffleKey, setShuffleKey] = useState(0);
+
+  // 필터 키워드 목록
+  const keywords = ["인기 추천", "신규 등록", "오픈 예정", "마감 임박"];
+
+  // 1. 처음 페이지 켤 때 백엔드에서 전체 콘서트 데이터 가져오기
   useEffect(() => {
-    AxiosApi.boardList()
-      .then((res) => setRecent(res.data.slice(0, 5)))
-      .catch((err) => console.error(err));
+    const fetchHomeConcerts = async () => {
+      try {
+        const response = await AxiosApi.getAllConcerts();
+        const data = Array.isArray(response.data) ? response.data : [];
+        setConcertList(data);
+        setFilteredProducts(data.slice(0, 4)); // 최초 4개 세팅
+      } catch (error) {
+        console.error("홈 화면 콘서트 목록 불러오기 실패:", error);
+      }
+    };
+    fetchHomeConcerts();
   }, []);
 
-  const onAsk = (e) => {
-    e.preventDefault();
-    if (!question.trim()) return;
-    nav(`/ai?q=${encodeURIComponent(question.trim())}`);
+  // 2. 필터 버튼을 누를 때마다 콘서트 목록을 랜덤으로 섞어서 4개 표시
+  useEffect(() => {
+    if (concertList.length === 0) return;
+
+    const shuffled = [...concertList].sort(() => Math.random() - 0.5);
+
+    setFilteredProducts(shuffled.slice(0, 4));
+  }, [selectedDate, selectedFilter, concertList, shuffleKey]);
+
+  const handleCardClick = (id) => {
+    navigate(`/reservation/detail/${id}`);
+  };
+
+  // 캘린더에서 날짜를 선택했을 때 실행되는 함수
+  const handleDateSelect = (formattedDate) => {
+    console.log("홈 화면에서 받은 선택 날짜:", formattedDate);
+    setSelectedDate(formattedDate);
   };
 
   return (
-    <Container>
-      <Hello>
-        <h1>안녕하세요 👋</h1>
-        <p>{email} 님, 무엇을 할까요?</p>
-      </Hello>
+    <ContentWrapper>
+      <ProductSection>
+        <ViewAllLink to="/concertlist">상품 전체보기 &gt;</ViewAllLink>
 
-      <AskBox onSubmit={onAsk}>
-        <input
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          placeholder="게시판 AI 도우미에게 바로 질문하기 (예: 스터디 모임은 언제 하나요?)"
-          maxLength={500}
-        />
-        <button type="submit">질문</button>
-      </AskBox>
-
-      <section>
-        <SectionTitle>메뉴</SectionTitle>
-        <Cards>
-          {MENUS.map((m) => (
-            <Card
-              key={m.to}
-              type="button"
-              $color={m.color}
-              onClick={() => nav(m.to)}
-            >
-              <div className="icon">{m.icon}</div>
-              <h3>{m.label}</h3>
-              <p>{m.desc}</p>
-            </Card>
-          ))}
-        </Cards>
-      </section>
-
-      <section>
-        <SectionTitle>최근 게시글</SectionTitle>
-        {recent.length === 0 ? (
-          <Empty>아직 게시글이 없습니다.</Empty>
-        ) : (
-          <Recent>
-            {recent.map((b) => (
-              <li key={b.boardId} onClick={() => nav(`/board/${b.boardId}`)}>
-                <span className="title">{b.title}</span>
-                <span className="meta">
-                  {b.name || b.email} · {b.regDate?.substring(0, 10)}
+        {/* 상단 상품 카드 4개 영역 (백엔드 더미 데이터 연동) */}
+        <TopSection>
+          {filteredProducts.length > 0 ? (
+            filteredProducts.map((concert) => (
+              <ProductCard
+                key={concert.id}
+                onClick={() => handleCardClick(concert.id)}
+              >
+                {/* 포스터 이미지 영역 */}
+                <div
+                  style={{
+                    height: "70px",
+                    background: "#f0f0f0",
+                    borderRadius: "6px",
+                    overflow: "hidden",
+                  }}
+                >
+                  {concert.posterUrl ? (
+                    <img
+                      src={concert.posterUrl}
+                      alt={concert.title}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                      }}
+                    />
+                  ) : (
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        height: "100%",
+                        color: "#888",
+                        fontSize: "11px",
+                      }}
+                    >
+                      이미지 준비중
+                    </div>
+                  )}
+                </div>
+                <h3>{concert.title}</h3>
+                <p>{concert.location || "공연장 정보 없음"}</p>
+                <span
+                  style={{
+                    fontSize: "12px",
+                    color: "#c327eb",
+                    fontWeight: "bold",
+                  }}
+                >
+                  예약하기 &gt;
                 </span>
-              </li>
-            ))}
-          </Recent>
-        )}
-      </section>
-    </Container>
+              </ProductCard>
+            ))
+          ) : (
+            <p>데이터를 불러오는 중입니다...</p>
+          )}
+        </TopSection>
+      </ProductSection>
+
+      {/* 하단 캘린더 및 필터 키워드 영역 */}
+      <BottomSection>
+        {/* 분리한 공통 캘린더 컴포넌트 장착 */}
+        <CustomCalendar onDateSelect={handleDateSelect} />
+
+        <FilterBox>
+          <h4>필터 버튼 키워드</h4>
+          {keywords.map((keyword, index) => (
+            <KeywordButton
+              key={index}
+              $active={selectedFilter === keyword}
+              onClick={() => {
+                setSelectedFilter(keyword);
+                setShuffleKey((prev) => prev + 1); // 필터 클릭 시 shuffleKey를 증가시켜 useEffect 트리거
+              }}
+            >
+              {keyword}
+            </KeywordButton>
+          ))}
+        </FilterBox>
+      </BottomSection>
+    </ContentWrapper>
   );
 };
 

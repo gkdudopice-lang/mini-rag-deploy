@@ -18,17 +18,16 @@ public class RefreshToken {
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "member_id", unique = true, nullable = false)
+    @JoinColumn(name = "member_id",unique = true,nullable = false)
     private Member member;
 
-    @Column(nullable = false, length = 512)
-    private String token;              // 현재 유효한 Refresh Token 값
+    @Column(nullable = false,length =512)
+    private String token;           // 현재 유효한 Refresh Token 값
 
     @Column(nullable = false)
-    private LocalDateTime expiresAt;   // 만료 시각
+    private LocalDateTime expiresAt;    // 만료 시각
 
-    public RefreshToken(Member member) {
+    public  RefreshToken (Member member) {
         this.member = member;
     }
-
 }

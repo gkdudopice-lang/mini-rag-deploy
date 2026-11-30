@@ -1,3 +1,4 @@
+
 package com.human.mini_prj.constant;
 
 public enum Authority {

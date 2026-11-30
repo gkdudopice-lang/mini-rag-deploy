@@ -1,13 +1,11 @@
 package com.human.mini_prj.rag;
 
 import com.human.mini_prj.constant.IndexStatus;
+import com.human.mini_prj.entity.Concert;
 import com.human.mini_prj.exception.CustomException;
-import com.human.mini_prj.rag.dto.QueryReqDto;
-import com.human.mini_prj.rag.dto.QueryResDto;
-import com.human.mini_prj.rag.dto.RagChatReqDto;
-import com.human.mini_prj.rag.dto.SourceDto;
-import com.human.mini_prj.repository.BoardRepository;
-import com.human.mini_prj.repository.MemberRepository;
+import com.human.mini_prj.rag.dto.*;
+
+import com.human.mini_prj.repository.ConcertRepository;
 import com.human.mini_prj.security.SecurityUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,8 +24,7 @@ public class RagChatService {
 
     private final RagClient ragClient;  // FastAPI 통신
     private final RagProperties ragProperties;  // 환경설정 정보
-    private final BoardRepository boardRepository;  // 게시들 DB 접근
-    private final MemberRepository memberRepository;
+    private final ConcertRepository concertRepository;
 
     // RagChatController -> RagChatService -> RagClient -> FastAPI
     // 질문 검증 -> 허용 목록 계산 -> 응답
@@ -40,7 +37,7 @@ public class RagChatService {
         if (question.length() > MAX_QUESTION_LENGTH) {
             throw new CustomException("QUESTION_TOO_LONG", "질문은 " + MAX_QUESTION_LENGTH + "자 이내로 입력해 주세요.");
         }
-        List<Long> allowIds = allowList(req.scope(), SecurityUtil.currentEmail());
+        List<Long> allowIds = allowList(req.scope(), SecurityUtil.currentUserId());
         log.info("[RAG] 질문='{}' scope={} 허용목록={}건", question, req.scope(), allowIds.size());
 
         QueryResDto res = ragClient.query(new QueryReqDto(question, allowIds, ragProperties.topK()));
@@ -48,18 +45,23 @@ public class RagChatService {
         // FastAPI 가 실수로 허용목록 밖의 글을 돌려줘도 화면에 나가지 않게 한 번 더 거름
         Set<Long> allowSet = new HashSet<>(allowIds);
         List<SourceDto> safeSources = res.sources() == null ? List.of()
-                : res.sources().stream().filter(s -> allowSet.contains(s.boardId())).toList();
+                : res.sources().stream().filter(s -> allowSet.contains(s.concertId())).toList();
         return res.withSources(safeSources);
     }
-    // READY 허용목록: "mine" 이면 내 글만 (email 은 ask() 에서 SecurityUtil.currentEmail() 로 넘겨받음)
-    private List<Long> allowList(String scope, String email) {
-        if ("mine".equals(scope)) {
-            if (email == null || !memberRepository.existsByEmail(email)) {
-                throw new CustomException("LOGIN_REQUIRED", "내 글에서 찾으려면 로그인해 주세요.");
-            }
-            return boardRepository.findIdsByIndexStatusAndEmail(IndexStatus.READY, email);
-        }
-        return boardRepository.findIdsByIndexStatus(IndexStatus.READY);
+    private List<Long> allowList(String scope, String userId) {
+        return concertRepository.findByIndexStatus(IndexStatus.READY).stream()
+                .map(Concert::getId)
+                .toList();
     }
+    // React 에서 전달받은 공연 전체 색인
+    public int indexAllConcerts(List<IndexReqDto> concerts) {
 
+        int totalChunks = 0;
+
+        for (IndexReqDto concert : concerts) {
+            totalChunks += ragClient.index(concert);
+        }
+
+        return totalChunks;
+    }
 }

@@ -5,6 +5,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 
 import java.time.Duration;
 
+
 @ConfigurationProperties(prefix = "rag")
 public record RagProperties(@DefaultValue("http://localhost:8000") String baseUrl,
                             String serviceToken,

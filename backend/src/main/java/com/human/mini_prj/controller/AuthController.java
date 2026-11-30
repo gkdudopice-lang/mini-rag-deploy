@@ -5,48 +5,84 @@ import com.human.mini_prj.security.SecurityUtil;
 import com.human.mini_prj.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.human.mini_prj.dto.ReissueReqDto;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @Slf4j
-@RestController  // Restfull API, 직렬화/역질렬화 기능 제공
-@RequestMapping("/auth")  // http://localhost:8111/auth/
+@RestController
+@RequestMapping("/auth")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:3000")
 public class AuthController {
-    private final AuthService authService;  // 생성자를 통한 의존성 주입
 
-    // 회원 가입 여부 확인
+    private final AuthService authService;
+
+    // 이메일 중복 확인
     @GetMapping("/exists/{email}")
     public boolean existsEmail(@PathVariable String email) {
         return authService.isDuplicatedEmail(email);
     }
 
-    // 회원 가입
+    // 아이디 중복 확인
+    @GetMapping("/exists/id/{userId}")
+    public boolean existsUserId(@PathVariable String userId) {
+        return authService.existsUserId(userId);
+    }
+
+    // 회원가입
     @PostMapping("/signup")
     public ResponseEntity<Boolean> signUp(@RequestBody SignUpReqDto dto) {
         return ResponseEntity.ok(authService.signUp(dto));
     }
 
+    // 마이페이지 회원 정보 조회
+    @GetMapping("/mypage")
+    public ResponseEntity<MemberResDto> getMyPage() {
+        return ResponseEntity.ok(authService.getMemberInfo());
+    }
+
     // 로그인
     @PostMapping("/login")
-    public ResponseEntity<TokenDto> login(@RequestBody LoginReqDto dto) {
-        return ResponseEntity.ok(authService.login(dto.getEmail(), dto.getPwd()));
+    public ResponseEntity<TokenDto> login(
+            @RequestBody LoginReqDto dto) {
+        return ResponseEntity.ok(authService.login(dto.getUserId(), dto.getPwd()));
     }
     // 재발급
     @PostMapping("/reissue")
-    public ResponseEntity<TokenDto> reissue(@RequestBody ReissueReqDto dto) {
+    public ResponseEntity<TokenDto> reissue(@RequestBody ReissueReqDto  dto) {
         return ResponseEntity.ok(authService.reissue(dto.refreshToken()));
     }
     // 로그아웃
     @PostMapping("/logout")
     public ResponseEntity<Void> logout() {
-        authService.logout(SecurityUtil.currentEmail());
+        authService.logout(SecurityUtil.currentUserId());
         return ResponseEntity.noContent().build();
     }
     // 카카오 로그인: 인가 코드 -> 우리 서비스 토큰 발행
     @PostMapping("/kakao")
-    public ResponseEntity<TokenDto> kakaoLogin(@RequestBody KakaoLoginReqDto dto) {
+    public ResponseEntity<TokenDto> kakaoLogin(@RequestBody KakaoLoginReqDto dto){
         return ResponseEntity.ok(authService.kakaoLogin(dto.code()));
     }
+    // 네이버 로그인: 인가 코드 → 우리 서비스 토큰 발행
+    @PostMapping("/naver")
+    public ResponseEntity<TokenDto> naverLogin(
+            @RequestBody NaverLoginReqDto dto) {
+
+        return ResponseEntity.ok(
+                authService.naverLogin(dto.getCode(), dto.getState())
+        );
+    }
+
+    // 구글 로그인: 인가 코드 → 우리 서비스 토큰 발행
+    @PostMapping("/google")
+    public ResponseEntity<TokenDto> googleLogin(
+            @RequestBody GoogleLoginReqDto dto) {
+
+        return ResponseEntity.ok(
+                authService.googleLogin(dto.getCode())
+        );
+    }
+
+
 }

@@ -1,4 +1,8 @@
-node_modules
-build
+
+node_modules/
+build/
 .env*
-.git
+.git/
+.idea/
+*.log
+.DS_Store
