@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from "react-router-dom";
-import styled from "styled-Components";
+import styled from "styled-components";
 
 // 전체 페이지
 const FailContainer = styled.div`

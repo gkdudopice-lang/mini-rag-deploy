@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import styled from "styled-Components";
+import styled from "styled-components";
 
 const PRIMARY_COLOR = "#c327eb";
 const PRIMARY_HOVER = "#a81cd0";

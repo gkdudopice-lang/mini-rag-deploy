@@ -1,4 +1,4 @@
-import styled from "styled-Components";
+import styled from "styled-components";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Button from "../Components/common/Button";

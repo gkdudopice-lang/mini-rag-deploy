@@ -1,6 +1,6 @@
 import React, { useState, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import styled from "styled-Components";
+import styled from "styled-components";
 import CustomCalendar from "../Components/common/CustomCalendar";
 import Button from "../Components/common/Button";
 import BottomBar from "../Components/common/BottomBar";

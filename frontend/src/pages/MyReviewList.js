@@ -1,6 +1,6 @@
 // src/pages/mypage/MyReviewLihandleSubmitst.js
 import React, { useState, useEffect } from "react";
-import styled from "styled-Components";
+import styled from "styled-components";
 import BackButton from "../Components/common/BackButton";
 import Button from "../Components/common/Button";
 import AxiosApi from "../api/AxiosApi";

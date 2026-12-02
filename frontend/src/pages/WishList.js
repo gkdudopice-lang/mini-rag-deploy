@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import styled from "styled-Components";
+import styled from "styled-components";
 
 const Container = styled.div`
   max-width: 900px;

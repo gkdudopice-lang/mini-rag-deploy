@@ -8796,9 +8796,9 @@ style-loader@^3.3.1:
   resolved "https://registry.npmjs.org/style-loader/-/style-loader-3.3.4.tgz"
   integrity sha512-0WqXzrsMTyb8yjZJHDqwmnwRJvhALK9LfRtRc6B4UTWe8AijYLZYZ9thuJTZc2VfQWINADW/j+LiJnfy2RoC1w==
 
-styled-Components@^6.6.0:
+styled-components@^6.6.0:
   version "6.6.0"
-  resolved "https://registry.npmjs.org/styled-Components/-/styled-Components-6.6.0.tgz"
+  resolved "https://registry.npmjs.org/styled-components/-/styled-components-6.6.0.tgz"
   integrity sha512-drKKsqvDBxVRn4ySU67iQ5nQBuo/1xyYeBfdhDde112PkqrS3+95KPnpDs5hFRcmrW+q6+gbyywYYYR14oWFtw==
   dependencies:
     "@emotion/is-prop-valid" "1.4.0"

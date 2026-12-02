@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import styled from "styled-Components";
+import styled from "styled-components";
 import Button from "../Components/common/Button";
 import BackButton from "../Components/common/BackButton";
 

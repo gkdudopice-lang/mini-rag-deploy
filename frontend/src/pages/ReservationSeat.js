@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import styled from "styled-Components";
+import styled from "styled-components";
 import Button from "../Components/common/Button";
 import BottomBar from "../Components/common/BottomBar";
 

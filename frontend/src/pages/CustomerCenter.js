@@ -1,6 +1,6 @@
 // src/pages/mypage/CustomerCenter.js
 import React from "react";
-import styled from "styled-Components";
+import styled from "styled-components";
 import BackButton from "../Components/common/BackButton";
 import kakao_btn from "../img/kakao_btn.png";
 

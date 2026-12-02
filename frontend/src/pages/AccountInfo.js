@@ -1,6 +1,6 @@
 // src/pages/mypage/AccountInfo.js
 import React, { useState, useEffect } from "react";
-import styled from "styled-Components";
+import styled from "styled-components";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../Components/common/BackButton";
 import AxiosApi from "../api/AxiosApi";
