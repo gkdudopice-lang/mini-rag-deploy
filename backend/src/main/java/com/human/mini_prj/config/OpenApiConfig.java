@@ -17,7 +17,7 @@ public class OpenApiConfig {
 
         return new OpenAPI()
                 .addSecurityItem(new SecurityRequirement().addList(schemeName))
-                .Components(
+                .components(
                         new Components().addSecuritySchemes(
                                 schemeName,
                                 new SecurityScheme()
