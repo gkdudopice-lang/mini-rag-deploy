@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import styled from "styled-components";
 
-const API_BASE_URL = "http://localhost:8111";
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || "/api";
 const clientKey = process.env.REACT_APP_TOSS_CLIENT_KEY;
 
 // 전체 페이지
