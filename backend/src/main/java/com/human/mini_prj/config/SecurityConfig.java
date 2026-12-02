@@ -44,6 +44,9 @@ public class SecurityConfig {
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/auth/logout").authenticated()    // * 먼저
                         .requestMatchers("/auth/mypage").authenticated()
+
+                        // 로그인 및 소셜 로그인 API 허용
+                        .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/auth/**").permitAll()            // reissue 포함
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/board/**", "/comment/**").permitAll()
