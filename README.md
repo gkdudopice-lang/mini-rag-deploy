@@ -5,9 +5,9 @@
 
 ```
 mini-rag-deploy/
-├── backend/                     Spring Boot 4 · Java 21   (원본: jks2024/mini-prj)
-├── frontend/                    React 19 · CRA → Nginx    (원본: jks2024/hp-router-ex)
-├── rag-ai/                      FastAPI RAG               (원본: jks2024/rag-ai-service)
+├── backend/                     Spring Boot 4 · Java 21   (원본: gkdudopice-lang/mini-prj)
+├── frontend/                    React 19 · CRA → Nginx    (원본: gkdudopice-lang/hp-router-ex)
+├── rag-ai/                      FastAPI RAG               (원본: gkdudopice-lang/rag-ai-service)
 ├── docker-compose.yml           3·5장 — 소스에서 빌드해 실행
 ├── docker-compose.https.yml     6장 — 서버에서 HTTPS(443·인증서) 추가
 ├── docker-compose.deploy.yml    8장 — 빌드 없이 GHCR 이미지로 실행
@@ -25,7 +25,7 @@ mini-rag-deploy/
 # Windows는 clone 전에 한 번 (리눅스 스크립트 줄바꿈 보호)
 git config --global core.autocrlf input
 
-git clone https://github.com/jks2024/mini-rag-deploy.git
+git clone https://github.com/gkdudopice-lang/mini-rag-deploy.git
 cd mini-rag-deploy
 cp .env.example .env            # 값 채우기 (JWT_SECRET 은 openssl rand -base64 32)
 docker compose up -d --build    # 처음엔 몇 분 걸림
@@ -41,7 +41,7 @@ docker compose ps               # mysql·rag·backend (healthy), frontend Up
 
 ```bash
 cd ~
-git clone https://github.com/jks2024/mini-rag-deploy.git
+git clone https://github.com/gkdudopice-lang/mini-rag-deploy.git
 cd mini-rag-deploy
 cp .env.example .env && chmod 600 .env    # 서버용 새 비밀값으로
 docker compose up -d --build --wait
@@ -51,10 +51,10 @@ docker compose up -d --build --wait
 
 교재 6장·8장을 따라 `.env` 아래쪽 "서버에서만 추가하는 줄"을 채웁니다.
 
-| 단계 | .env 에 추가 | 사용하는 파일 |
-| --- | --- | --- |
-| 6장 HTTPS | `NGINX_SITE=site.conf`, `COMPOSE_FILE=docker-compose.yml:docker-compose.https.yml` | `server/nginx/https.conf` → `nginx/site.conf`, `server/letsencrypt-hooks/` |
-| 8장 자동 배포 | `COMPOSE_FILE=docker-compose.deploy.yml`, `PUBLIC_URL`, `*_IMAGE` | `docker-compose.deploy.yml`, `server/scripts/deploy.sh` |
+| 단계          | .env 에 추가                                                                       | 사용하는 파일                                                              |
+| ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 6장 HTTPS     | `NGINX_SITE=site.conf`, `COMPOSE_FILE=docker-compose.yml:docker-compose.https.yml` | `server/nginx/https.conf` → `nginx/site.conf`, `server/letsencrypt-hooks/` |
+| 8장 자동 배포 | `COMPOSE_FILE=docker-compose.deploy.yml`, `PUBLIC_URL`, `*_IMAGE`                  | `docker-compose.deploy.yml`, `server/scripts/deploy.sh`                    |
 
 `nginx/site.conf`, `.env`, 배포 기록 파일은 서버에서만 만들고 Git에는 올리지 않습니다(`.gitignore`).
 

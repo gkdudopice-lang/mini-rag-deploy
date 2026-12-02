@@ -1,7 +1,7 @@
 // // src/pages/mypage/PaymentManage.js
 // import React, { useState } from "react";
 // import { useNavigate } from "react-router-dom";
-// import styled from "styled-components";
+// import styled from "styled-Components";
 // import BackButton from "../Components/common/BackButton";
 
 // const PaymentManage = () => {

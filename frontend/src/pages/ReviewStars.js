@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
-import styled from "styled-components";
+import styled from "styled-Components";
 import Button from "../Components/common/Button"; // 💡 공통 버튼 컴포넌트 재사용
 import Star from "../img/star.png";
 import yellowStar from "../img/yellostar.png";

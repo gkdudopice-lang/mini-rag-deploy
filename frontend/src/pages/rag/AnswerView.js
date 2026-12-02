@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled from "styled-Components";
 
 // 답변 + 출처 + LangGraph 실행 경로(trace)
 // 목표: 서버가 준 JSON 을 사람이 "검증할 수 있는" 화면으로 바꾸기

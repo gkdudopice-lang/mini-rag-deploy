@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import styled from "styled-components";
+import styled from "styled-Components";
 import AxiosApi from "../api/AxiosApi";
 
 /* ───────── 스타일 컴포넌트 ───────── */

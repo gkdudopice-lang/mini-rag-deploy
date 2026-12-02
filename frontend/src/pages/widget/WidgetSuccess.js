@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import styled from "styled-components";
+import styled from "styled-Components";
 
 const SuccessPageContainer = styled.div`
   min-height: 100vh;

@@ -2,7 +2,7 @@ import { loadTossPayments, ANONYMOUS } from "@tosspayments/tosspayments-sdk";
 
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
-import styled from "styled-components";
+import styled from "styled-Components";
 
 const API_BASE_URL = "http://localhost:8111";
 const clientKey = process.env.REACT_APP_TOSS_CLIENT_KEY;

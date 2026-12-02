@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import styled from "styled-components";
+import styled from "styled-Components";
 import Button from "../Components/common/Button";
 import AxiosApi from "../api/AxiosApi";
 
