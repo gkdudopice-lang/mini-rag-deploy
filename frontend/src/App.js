@@ -24,6 +24,7 @@ import NaverCallback from "./pages/NaverCallback.js";
 import GoogleCallback from "./pages/GoogleCallback.js";
 import AiAssistant from "./pages/rag/AiAssisastant.js";
 import Terms from "./pages/Terms.js";
+import FloatingAIButton from "./pages/FloatingAIButton";
 import { PaymentCheckoutPage } from "./pages/PaymentCheckout";
 import { WidgetCheckoutPage } from "./pages/widget/WidgetCheckout";
 import { WidgetSuccessPage } from "./pages/widget/WidgetSuccess";
@@ -73,6 +74,7 @@ function App() {
           <Route path="/payment/fail" element={<FailPage />} />
         </Route>
       </Routes>
+      <FloatingAIButton />
     </Router>
   );
 }
